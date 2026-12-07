@@ -18,7 +18,7 @@ export function HowItWorks() {
               <span aria-hidden className="block h-24 rounded-md bg-paper-deep p-4">
                 <StepVisual index={i} />
               </span>
-              <p className="mt-5 font-display text-lg text-ink-muted">{["I", "II", "III"][i]}</p>
+              <p className="mt-5 text-sm font-semibold tracking-wide text-ink-muted">{["I", "II", "III"][i]}</p>
               <h3 className="text-xl font-bold tracking-tight">{step.title}</h3>
               <p className="mt-1 text-ink-muted">{step.body}</p>
             </li>

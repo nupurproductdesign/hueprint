@@ -5,7 +5,7 @@ import { SurpriseButton } from "@/components/states/SurpriseButton";
 export default function NotFound() {
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-4 py-24 sm:px-6">
-      <p className="font-display text-2xl text-ink-muted">CDIV · 404</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">CDIV · 404</p>
       <h1 className="mt-3 font-display text-6xl leading-[0.95] sm:text-7xl">
         This room of the <span className="italic">museum</span> is empty
       </h1>

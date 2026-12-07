@@ -1,6 +1,11 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toCSS, toDTCG, toTailwind, type Strategy, type Theme } from "@/lib/theme";
 import { slugify } from "@/lib/paintings";
 
@@ -17,7 +22,6 @@ type Props = { theme: Theme; defaultName: string; shareable?: boolean };
 
 // Sticky bar + export dialog. No sign-in, no gate: export is free and immediate.
 export function ExportPanel({ theme, defaultName, shareable = true }: Props) {
-  const dialog = useRef<HTMLDialogElement>(null);
   const [name, setName] = useState(defaultName);
   const [format, setFormat] = useState<FormatId>("css");
   const [status, setStatus] = useState("");
@@ -48,118 +52,92 @@ export function ExportPanel({ theme, defaultName, shareable = true }: Props) {
     announce(`Downloaded ${a.download}`);
   }
 
-  // Tabs: arrow keys move between them (standard tab pattern).
-  function onTabKey(e: KeyboardEvent<HTMLButtonElement>) {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    const i = FORMATS.findIndex((f) => f.id === format);
-    const next = FORMATS[(i + (e.key === "ArrowRight" ? 1 : FORMATS.length - 1)) % FORMATS.length];
-    setFormat(next.id);
-    document.getElementById(`tab-${next.id}`)?.focus();
-  }
-
   return (
-    <>
+    <Dialog open={open} onOpenChange={setOpen}>
       {/* Export bar, always pinned to the bottom of theme pages. globals.css
           adds matching bottom padding to the page so it never hides content. */}
-      <div data-export-bar className="fixed inset-x-0 bottom-0 z-40 border-t border-ink bg-ink text-paper">
+      <div data-export-bar className="on-dark fixed inset-x-0 bottom-0 z-40 border-t border-ink bg-ink text-paper">
         <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:px-6">
           <p className="min-w-0 flex-1 truncate text-sm">
             <span className="font-semibold">{label}</span>
             <span className="text-paper/70"> · {STRATEGY_NAMES[theme.strategy]}</span>
           </p>
           {shareable && (
-            <button type="button" onClick={() => copy(window.location.href, "Share link")} className="hidden rounded-full border border-paper/40 px-4 py-2 text-sm font-semibold hover:border-paper sm:block">
+            <Button
+              variant="outline"
+              onClick={() => copy(window.location.href, "Share link")}
+              className="hidden rounded-full border-paper/40 bg-transparent font-semibold text-paper shadow-none hover:border-paper hover:bg-transparent hover:text-paper sm:inline-flex"
+            >
               Copy share link
-            </button>
+            </Button>
           )}
-          <button type="button" onClick={() => {
-              dialog.current?.showModal();
-              setOpen(true);
-            }} className="rounded-full bg-paper px-4 py-2 text-sm font-semibold text-ink transition-transform hover:-translate-y-px">
-            Export theme
-          </button>
+          <DialogTrigger asChild>
+            <Button className="rounded-full bg-paper font-semibold text-ink hover:-translate-y-px hover:bg-paper">Export theme</Button>
+          </DialogTrigger>
         </div>
       </div>
 
-      {/* Native dialog: traps focus, closes on Escape, returns focus afterwards. */}
-      <dialog
-        ref={dialog}
-        aria-labelledby="export-title"
-        onClose={() => setOpen(false)}
-        onClick={(e) => e.target === dialog.current && dialog.current?.close()}
-        className="m-auto w-[min(56rem,calc(100vw-2rem))] rounded-lg bg-paper p-0 text-ink shadow-2xl backdrop:bg-night/60"
-      >
-        <div className="flex max-h-[85vh] flex-col p-5 sm:p-6">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <h2 id="export-title" className="font-display text-3xl">
-                Export <span className="italic">theme</span>
-              </h2>
-              <p className="text-sm text-ink-muted">{STRATEGY_NAMES[theme.strategy]} · light and dark · every text pair passes AA</p>
-            </div>
-            <button type="button" onClick={() => dialog.current?.close()} aria-label="Close" className="rounded-md p-2 text-ink-muted hover:bg-paper-deep hover:text-ink">
-              ✕
-            </button>
-          </div>
+      {/* shadcn Dialog (Radix): traps focus, closes on Escape or a click
+          outside, and returns focus to the Export button afterwards. */}
+      <DialogContent className="flex max-h-[85vh] w-[min(56rem,calc(100vw-2rem))] max-w-none! flex-col gap-0 bg-paper p-5 sm:p-6">
+        <DialogHeader className="text-left">
+          <DialogTitle className="font-display text-3xl font-normal">
+            Export <span className="italic">theme</span>
+          </DialogTitle>
+          <DialogDescription className="text-ink-muted">
+            {STRATEGY_NAMES[theme.strategy]} · light and dark · every text pair passes AA
+          </DialogDescription>
+        </DialogHeader>
 
-          <label className="mt-5 block text-xs font-semibold uppercase tracking-widest text-ink-muted" htmlFor="theme-name">
-            Theme name
-          </label>
-          <input
-            id="theme-name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            className="mt-1 w-full max-w-sm rounded-md border border-ink-muted bg-paper px-3 py-2 text-sm"
-          />
+        <Label htmlFor="theme-name" className="mt-5 text-xs font-semibold uppercase tracking-widest text-ink-muted">
+          Theme name
+        </Label>
+        <Input id="theme-name" value={name} onChange={(e) => setName(e.target.value)} className="mt-1 max-w-sm bg-paper text-sm shadow-none" />
 
-          <div role="tablist" aria-label="Format" className="mt-5 flex gap-1 border-b border-line">
+        {/* shadcn Tabs (Radix): arrow keys move between formats. */}
+        <Tabs value={format} onValueChange={(v) => setFormat(v as FormatId)} className="mt-5 min-h-0 flex-1 gap-0">
+          <TabsList variant="line" aria-label="Format" className="w-full justify-start rounded-none border-b border-line p-0">
             {FORMATS.map((f) => (
-              <button
+              <TabsTrigger
                 key={f.id}
-                id={`tab-${f.id}`}
-                type="button"
-                role="tab"
-                aria-selected={f.id === format}
-                aria-controls="export-code"
-                tabIndex={f.id === format ? 0 : -1}
-                onClick={() => setFormat(f.id)}
-                onKeyDown={onTabKey}
-                className={`-mb-px border-b-2 px-3 py-2 text-sm font-semibold ${f.id === format ? "border-ink text-ink" : "border-transparent text-ink-muted hover:text-ink"}`}
+                value={f.id}
+                className="flex-none px-3 py-2 font-semibold text-ink-muted hover:text-ink data-[state=active]:text-ink"
               >
                 {f.label}
-              </button>
+              </TabsTrigger>
             ))}
-          </div>
+          </TabsList>
+          {FORMATS.map((f) => (
+            <TabsContent key={f.id} value={f.id} className="mt-3 flex min-h-0 flex-col">
+              <p className="text-sm text-ink-muted">{f.hint}</p>
+              <pre tabIndex={0} className="mt-3 min-h-0 flex-1 overflow-auto rounded-md bg-night p-4 font-mono text-xs leading-relaxed text-paper">
+                <code>{code}</code>
+              </pre>
+            </TabsContent>
+          ))}
+        </Tabs>
 
-          <div id="export-code" role="tabpanel" aria-labelledby={`tab-${format}`} className="mt-3 flex min-h-0 flex-1 flex-col">
-            <p className="text-sm text-ink-muted">{current.hint}</p>
-            <pre tabIndex={0} className="mt-3 min-h-0 flex-1 overflow-auto rounded-md bg-night p-4 font-mono text-xs leading-relaxed text-paper">
-              <code>{code}</code>
-            </pre>
-          </div>
-
-          <div className="mt-4 flex flex-wrap items-center gap-3">
-            <button type="button" onClick={() => copy(code, current.label)} className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper">
-              Copy {current.label}
-            </button>
-            <button type="button" onClick={download} className="rounded-full border border-ink px-4 py-2 text-sm font-semibold">
-              Download
-            </button>
-            {shareable ? (
-              <button type="button" onClick={() => copy(window.location.href, "Share link")} className="text-sm font-semibold text-rosewood underline underline-offset-4">
-                Copy share link
-              </button>
-            ) : (
-              <span className="text-sm text-ink-muted">No share link: your image stays on your device.</span>
-            )}
-            <p aria-live="polite" className="text-sm text-ink-muted">{status}</p>
-          </div>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <Button onClick={() => copy(code, current.label)} className="rounded-full font-semibold">
+            Copy {current.label}
+          </Button>
+          <Button variant="outline" onClick={download} className="rounded-full border-ink bg-transparent font-semibold shadow-none">
+            Download
+          </Button>
+          {shareable ? (
+            <Button variant="link" onClick={() => copy(window.location.href, "Share link")} className="px-0 font-semibold text-rosewood underline">
+              Copy share link
+            </Button>
+          ) : (
+            <span className="text-sm text-ink-muted">No share link: your image stays on your device.</span>
+          )}
+          <p aria-live="polite" className="text-sm text-ink-muted">{status}</p>
         </div>
-      </dialog>
+      </DialogContent>
 
       {/* While the dialog is open the rest of the page is hidden from screen
           readers, so its own status line announces; otherwise this one does. */}
       {!open && <p aria-live="polite" className="sr-only">{status}</p>}
-    </>
+    </Dialog>
   );
 }

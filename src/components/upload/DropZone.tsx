@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type DragEvent } from "react";
 import { ACCEPTED_TYPES, checkFile, displayName } from "@/lib/upload";
 import { useUpload } from "./UploadProvider";
+import { Button } from "@/components/ui/button";
 
 // Drop, click to browse, or paste an image. The file is checked and opened
 // locally, then the theme page reads it from app state. Errors appear inside
@@ -69,7 +70,7 @@ export function DropZone({ compact = false }: { compact?: boolean }) {
         dragging ? "border-rosewood bg-rosewood/5" : error ? "border-rosewood" : "border-ink-muted/50 bg-paper"
       }`}
     >
-      <p className={`font-display leading-tight ${compact ? "text-2xl" : "text-3xl sm:text-5xl"}`}>
+      <p className={`font-semibold leading-tight tracking-tight ${compact ? "text-xl" : "text-2xl sm:text-3xl"}`}>
         {busy ? (
           <span className="italic">Opening your image…</span>
         ) : (
@@ -81,14 +82,13 @@ export function DropZone({ compact = false }: { compact?: boolean }) {
       <p className="mx-auto mt-3 max-w-md text-ink-muted">A photo, a screenshot, your own painting. JPG, PNG or WebP up to 10 MB.</p>
 
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-        <button
-          type="button"
+        <Button
           onClick={() => input.current?.click()}
           disabled={busy}
-          className="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition-transform hover:-translate-y-px disabled:opacity-60"
+          className="h-10 rounded-full px-5 font-semibold hover:-translate-y-px hover:bg-ink disabled:opacity-60"
         >
           Choose an image
-        </button>
+        </Button>
         <span className="text-sm text-ink-muted">or paste one with ⌘V / Ctrl+V</span>
       </div>
 

@@ -2,17 +2,18 @@
 
 import { useRouter } from "next/navigation";
 import { paintings } from "@/lib/paintings";
+import { Button } from "@/components/ui/button";
 
 // Opens a random painting's theme page.
 export function SurpriseButton() {
   const router = useRouter();
   return (
-    <button
-      type="button"
+    <Button
+      size="lg"
       onClick={() => router.push(`/theme/${paintings[Math.floor(Math.random() * paintings.length)].id}`)}
-      className="rounded-full bg-rosewood px-5 py-3 text-sm font-semibold text-paper transition-transform hover:-translate-y-px"
+      className="h-11 rounded-full bg-rosewood px-5 font-semibold text-paper hover:-translate-y-px hover:bg-rosewood"
     >
       Surprise me
-    </button>
+    </Button>
   );
 }
