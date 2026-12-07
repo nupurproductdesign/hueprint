@@ -4,19 +4,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { buttonVariants } from "@/components/ui/button";
 import { HeroLoupe } from "./HeroLoupe";
-import { HeroRedlines, type RedlineRole } from "./HeroRedlines";
 
 export type HeroSlide = {
   id: number;
   src: string;
   alt: string;
   focus: string;
-  credit: string;
-  primary: string;
-  buttonBg: string;
-  buttonText: string;
-  roles: RedlineRole[];
+  title: string;
+  date: string;
 };
 
 const ROTATE_MS = 10 * 1000; // next painting every 10 seconds
@@ -25,19 +22,18 @@ type Props = { slides: HeroSlide[]; startIndex: number; children: ReactNode };
 
 // Rotates the hero painting every 10 seconds. Hovering the painting, or
 // keyboard focus inside the hero, pauses it; when that ends (or the hero is
-// scrolled out of view) a fresh 10-second countdown starts. A visible
-// Pause/Play button covers touch and keyboard users too (WCAG 2.2.2).
+// scrolled out of view) a fresh 10-second countdown starts. People who ask
+// their system for less motion get a still hero.
+// Known gap: with no visible Pause button, touch and screen-reader users
+// can't stop the rotation (WCAG 2.2.2). Chosen on purpose for a cleaner hero.
 export function HeroRotator({ slides, startIndex, children }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
   const [index, setIndex] = useState(startIndex);
   const [prevIndex, setPrevIndex] = useState<number | null>(null);
   const [hovering, setHovering] = useState(false);
   const [focused, setFocused] = useState(false);
-  // The Pause/Play button sets a choice. Until someone presses it, people who
-  // ask their system for less motion get a still hero (starts paused).
-  const reduceMotion = useReducedMotion();
-  const [choice, setChoice] = useState<"paused" | "playing" | null>(null);
-  const userPaused = choice ? choice === "paused" : !!reduceMotion;
+  // Reduced motion = a still hero.
+  const userPaused = !!useReducedMotion();
 
   const slide = slides[index];
   const next = (index + 1) % slides.length;
@@ -111,45 +107,36 @@ export function HeroRotator({ slides, startIndex, children }: Props) {
           />
         ) : null,
       )}
-      {/* Darken behind the frame (bottom on mobile, left on desktop) so text stays readable. */}
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-night/90 via-night/30 to-night/40 lg:bg-gradient-to-r lg:from-night/80 lg:via-night/20 lg:to-night/10" />
-      <div aria-hidden className="hairline-grid pointer-events-none absolute inset-0 -z-10" />
+      {/* A soft fade from the bottom-left corner, where the text sits, so it
+          stays readable over light and dark paintings alike. */}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-night/90 via-night/35 to-night/10" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-night/60 via-transparent to-transparent" />
 
       <HeroLoupe src={slide.src} objectPosition={slide.focus} />
-      <HeroRedlines src={slide.src} objectPosition={slide.focus} roles={slide.roles} />
 
-      <div data-no-loupe data-hero-frame className="relative z-10 mx-4 mb-16 mt-auto border border-background/70 bg-night/40 p-6 backdrop-blur-[3px] sm:mx-auto sm:max-w-md sm:p-8 lg:my-auto lg:ml-[7vw] lg:max-w-[30rem]">
-        {children}
-
-        <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <Link
-            href={`/theme/${slide.id}`}
-            className="relative inline-flex h-10 items-center rounded-md px-6 text-sm font-medium shadow-sm transition-opacity hover:opacity-90"
-            style={{ background: slide.buttonBg, color: slide.buttonText }}
-          >
-            Generate from this painting
-            {/* Sticker label, slightly rotated. */}
-            <span aria-hidden className="absolute -right-3 -top-3 rotate-12 rounded-sm bg-background px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-foreground shadow">
-              Try me
-            </span>
-          </Link>
+      {/* Bottom row. Left: headline, subtext, calls to action. Right: credit.
+          items-end + a right block as tall as the button (h-9) puts the
+          credit on the same centre line as the button. */}
+      <div data-no-loupe className="relative z-10 mt-auto flex w-full flex-wrap items-end justify-between gap-x-10 gap-y-4 sm:flex-nowrap px-4 pb-16 sm:px-16">
+        <div className="w-full max-w-xl sm:w-[min(36rem,60%)] sm:shrink-0">
+          {children}
+          <div className="mt-7">
+            <Link href={`/theme/${slide.id}`} className={buttonVariants({ variant: "secondary" })}>
+              Generate from this painting
+            </Link>
+          </div>
         </div>
-      </div>
 
-      <div data-no-loupe className="absolute bottom-4 right-4 z-10 flex items-center gap-3 text-xs leading-snug text-background/80">
-        <p className="hidden max-w-xs text-right sm:block">{slide.credit}</p>
-        <p className="sr-only sm:hidden">{slide.credit}</p>
-        <button
-          type="button"
-          onClick={() => setChoice(userPaused ? "playing" : "paused")}
-          aria-label={userPaused ? "Resume painting rotation" : "Pause painting rotation"}
-          className="flex shrink-0 items-center gap-1.5 rounded-md border border-background/50 px-2.5 py-1 font-medium text-background hover:border-background"
-        >
-          <span aria-hidden>{userPaused ? "▶" : "❚❚"}</span>
-          <span>
-            {index + 1} / {slides.length}
-          </span>
-        </button>
+        <div className="ml-auto flex h-9 min-w-0 items-center gap-3 text-xs leading-tight text-background/80">
+          {/* Credit in two lines: painting title, then year and source.
+              Hidden on phones but still read out by screen readers. */}
+          <p className="sr-only min-w-0 max-w-md text-right sm:not-sr-only">
+            <span className="block truncate">{slide.title}</span>
+            <span className="block">
+              {[slide.date, "Art Institute of Chicago"].filter(Boolean).join(" · ")}
+            </span>
+          </p>
+        </div>
       </div>
     </section>
   );

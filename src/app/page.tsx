@@ -1,6 +1,5 @@
 import { connection } from "next/server";
 import { Hero } from "@/components/home/Hero";
-import { SwatchMarquee } from "@/components/home/SwatchMarquee";
 import { Gallery } from "@/components/home/Gallery";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { UploadSection } from "@/components/home/UploadSection";
@@ -18,7 +17,6 @@ export default async function Home() {
   return (
     <>
       <Hero startIndex={heroStart} />
-      <SwatchMarquee />
       <Gallery paintings={paintings} />
       <UploadSection />
       <HowItWorks />

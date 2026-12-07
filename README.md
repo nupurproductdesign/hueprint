@@ -16,10 +16,10 @@ Palette tools stop at swatches. They pull five colours from an image but don't t
 
 ## What it does
 
-![Hero: an Ingres portrait with design-spec "redlines" pointing to where its primary, surface and text colours come from](docs/screenshots/hero.jpg)
+![Hero: a full-bleed portrait with the headline "Every image is a palette waiting" in the bottom-left corner](docs/screenshots/hero.jpg)
 
 - **A gallery of 40 paintings** from the Art Institute of Chicago, filterable by movement and mood. Hover a painting to see its colours before you commit.
-- **"Redlines on a masterpiece".** The hero rotates through portraits, with Figma-style annotations pointing to the exact spot each theme colour comes from. An eyedropper loupe lets you sample any pixel.
+- **A painting, full bleed.** The hero rotates through portraits behind a bold headline, pausing when you hover. An eyedropper loupe lets you sample any pixel.
 - **Three directions per image:** Faithful (true to the painting), Soft (a quieter second colour) and Bold (a contrasting colour family, AAA text) — each built on a different hue.
 - **17 semantic tokens** (`background`, `surface`, `text`, `primary`, `on-primary`, hover and pressed states, status colours…) built on 50–950 colour scales, in light **and** dark.
 - **Automatic contrast fixing**, with a plain-English "What we fixed" note: *"Darkened text-muted from #8a7f86 to #6e636a to pass AA (4.5:1) on background."*
@@ -94,7 +94,7 @@ No environment variables are needed for the current version. `.env.example` list
 src/
   app/                  routes: home, /theme/[id], /theme/upload, 404, error
   components/
-    home/               hero, redlines, loupe, gallery, upload, how it works
+    home/               hero, loupe, gallery, upload, how it works
     theme/              option tiles, token panel, export panel, live preview
     upload/             drop zone and upload state
   lib/
@@ -111,7 +111,7 @@ docs/BRIEF.md           scope, theme logic, roadmap
 - Every generated theme passes WCAG AA for text in light and dark mode (tested).
 - Contrast badges spell out the ratio and level in text, never colour alone.
 - Everything works by keyboard: the direction tiles are a radio group, the export panel is a native dialog, and the format tabs use arrow keys.
-- With "reduce motion" on, the hero starts paused and the marquee, tilt and draw-in animations stop.
+- With "reduce motion" on, the hero painting stays still and the tilt and draw-in animations stop.
 - The previews are announced as one described image, so screen reader and keyboard users skip the fake controls.
 
 ## Credits
