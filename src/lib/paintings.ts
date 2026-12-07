@@ -48,19 +48,3 @@ export function altText(p: Painting): string {
 export function slugify(text: string): string {
   return text.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
-
-const ROMAN: [number, string][] = [
-  [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"],
-];
-
-// 1 → "I", 6 → "VI". Only needs to cover the movement index.
-export function toRoman(n: number): string {
-  let out = "";
-  for (const [value, numeral] of ROMAN) {
-    while (n >= value) {
-      out += numeral;
-      n -= value;
-    }
-  }
-  return out;
-}

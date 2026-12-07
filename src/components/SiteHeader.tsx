@@ -28,7 +28,9 @@ export function SiteHeader() {
           : "relative z-20 border-b border-border bg-background text-foreground"
       }
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6">
+      {/* Over the hero it spans the full width, so the logo lines up with the
+          hero text (16px on phones, 64px from 640px up); elsewhere it matches the page column. */}
+      <div className={`flex h-16 items-center justify-between gap-6 px-4 ${overHero ? "sm:px-16" : "mx-auto max-w-7xl sm:px-6"}`}>
         <Link href="/" aria-label="Hueprint home">
           <Logo />
         </Link>
@@ -41,8 +43,17 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        {/* shadcn button styles on a link: white over the dark hero, solid elsewhere. */}
-        <Link href="/#upload" className={buttonVariants({ variant: overHero ? "secondary" : "default" })}>
+        {/* Secondary action: an outline button. Over the dark hero the outline
+            and text turn white so it doesn't compete with the hero's main CTA. */}
+        <Link
+          href="/#upload"
+          className={buttonVariants({
+            variant: "outline",
+            className: overHero
+              ? "border-background/60 bg-transparent text-background shadow-none hover:bg-background/10 hover:text-background"
+              : undefined,
+          })}
+        >
           Upload yours
         </Link>
       </div>
