@@ -11,7 +11,6 @@ export function SurpriseButton() {
     <Button
       size="lg"
       onClick={() => router.push(`/theme/${paintings[Math.floor(Math.random() * paintings.length)].id}`)}
-      className="h-11 rounded-full bg-rosewood px-5 font-semibold text-paper hover:-translate-y-px hover:bg-rosewood"
     >
       Surprise me
     </Button>

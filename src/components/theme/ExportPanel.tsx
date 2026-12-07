@@ -56,52 +56,52 @@ export function ExportPanel({ theme, defaultName, shareable = true }: Props) {
     <Dialog open={open} onOpenChange={setOpen}>
       {/* Export bar, always pinned to the bottom of theme pages. globals.css
           adds matching bottom padding to the page so it never hides content. */}
-      <div data-export-bar className="on-dark fixed inset-x-0 bottom-0 z-40 border-t border-ink bg-ink text-paper">
+      <div data-export-bar className="fixed inset-x-0 bottom-0 z-40 border-t bg-background text-foreground shadow-[0_-1px_3px_rgba(0,0,0,0.04)]">
         <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:px-6">
           <p className="min-w-0 flex-1 truncate text-sm">
             <span className="font-semibold">{label}</span>
-            <span className="text-paper/70"> · {STRATEGY_NAMES[theme.strategy]}</span>
+            <span className="text-muted-foreground"> · {STRATEGY_NAMES[theme.strategy]}</span>
           </p>
           {shareable && (
             <Button
               variant="outline"
               onClick={() => copy(window.location.href, "Share link")}
-              className="hidden rounded-full border-paper/40 bg-transparent font-semibold text-paper shadow-none hover:border-paper hover:bg-transparent hover:text-paper sm:inline-flex"
+              className="hidden sm:inline-flex"
             >
               Copy share link
             </Button>
           )}
           <DialogTrigger asChild>
-            <Button className="rounded-full bg-paper font-semibold text-ink hover:-translate-y-px hover:bg-paper">Export theme</Button>
+            <Button>Export theme</Button>
           </DialogTrigger>
         </div>
       </div>
 
       {/* shadcn Dialog (Radix): traps focus, closes on Escape or a click
           outside, and returns focus to the Export button afterwards. */}
-      <DialogContent className="flex max-h-[85vh] w-[min(56rem,calc(100vw-2rem))] max-w-none! flex-col gap-0 bg-paper p-5 sm:p-6">
+      <DialogContent className="flex max-h-[85vh] w-[min(56rem,calc(100vw-2rem))] max-w-none! flex-col gap-0 p-5 sm:p-6">
         <DialogHeader className="text-left">
           <DialogTitle className="font-display text-3xl font-normal">
             Export <span className="italic">theme</span>
           </DialogTitle>
-          <DialogDescription className="text-ink-muted">
+          <DialogDescription className="text-muted-foreground">
             {STRATEGY_NAMES[theme.strategy]} · light and dark · every text pair passes AA
           </DialogDescription>
         </DialogHeader>
 
-        <Label htmlFor="theme-name" className="mt-5 text-xs font-semibold uppercase tracking-widest text-ink-muted">
+        <Label htmlFor="theme-name" className="mt-5">
           Theme name
         </Label>
-        <Input id="theme-name" value={name} onChange={(e) => setName(e.target.value)} className="mt-1 max-w-sm bg-paper text-sm shadow-none" />
+        <Input id="theme-name" value={name} onChange={(e) => setName(e.target.value)} className="mt-2 max-w-sm" />
 
         {/* shadcn Tabs (Radix): arrow keys move between formats. */}
         <Tabs value={format} onValueChange={(v) => setFormat(v as FormatId)} className="mt-5 min-h-0 flex-1 gap-0">
-          <TabsList variant="line" aria-label="Format" className="w-full justify-start rounded-none border-b border-line p-0">
+          <TabsList aria-label="Format">
             {FORMATS.map((f) => (
               <TabsTrigger
                 key={f.id}
                 value={f.id}
-                className="flex-none px-3 py-2 font-semibold text-ink-muted hover:text-ink data-[state=active]:text-ink"
+                className="px-3 text-muted-foreground data-[state=active]:text-foreground"
               >
                 {f.label}
               </TabsTrigger>
@@ -109,8 +109,8 @@ export function ExportPanel({ theme, defaultName, shareable = true }: Props) {
           </TabsList>
           {FORMATS.map((f) => (
             <TabsContent key={f.id} value={f.id} className="mt-3 flex min-h-0 flex-col">
-              <p className="text-sm text-ink-muted">{f.hint}</p>
-              <pre tabIndex={0} className="mt-3 min-h-0 flex-1 overflow-auto rounded-md bg-night p-4 font-mono text-xs leading-relaxed text-paper">
+              <p className="text-sm text-muted-foreground">{f.hint}</p>
+              <pre tabIndex={0} className="mt-3 min-h-0 flex-1 overflow-auto rounded-md border bg-muted p-4 font-mono text-xs leading-relaxed">
                 <code>{code}</code>
               </pre>
             </TabsContent>
@@ -118,20 +118,20 @@ export function ExportPanel({ theme, defaultName, shareable = true }: Props) {
         </Tabs>
 
         <div className="mt-4 flex flex-wrap items-center gap-3">
-          <Button onClick={() => copy(code, current.label)} className="rounded-full font-semibold">
+          <Button onClick={() => copy(code, current.label)}>
             Copy {current.label}
           </Button>
-          <Button variant="outline" onClick={download} className="rounded-full border-ink bg-transparent font-semibold shadow-none">
+          <Button variant="outline" onClick={download}>
             Download
           </Button>
           {shareable ? (
-            <Button variant="link" onClick={() => copy(window.location.href, "Share link")} className="px-0 font-semibold text-rosewood underline">
+            <Button variant="link" onClick={() => copy(window.location.href, "Share link")} className="px-0">
               Copy share link
             </Button>
           ) : (
-            <span className="text-sm text-ink-muted">No share link: your image stays on your device.</span>
+            <span className="text-sm text-muted-foreground">No share link: your image stays on your device.</span>
           )}
-          <p aria-live="polite" className="text-sm text-ink-muted">{status}</p>
+          <p aria-live="polite" className="text-sm text-muted-foreground">{status}</p>
         </div>
       </DialogContent>
 

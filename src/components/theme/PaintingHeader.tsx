@@ -21,21 +21,21 @@ export function PaintingHeader({ painting }: { painting: Painting }) {
       </div>
 
       <div className="order-1 flex min-w-0 flex-1 flex-col lg:order-2">
-        <p className="text-xs font-semibold uppercase tracking-widest text-ink-muted">{painting.movement}</p>
+        <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{painting.movement}</p>
         <h1 className="mt-3 font-display text-5xl italic leading-[0.95] sm:text-6xl">{painting.title}</h1>
         <p className="mt-4 text-lg">
           {painting.artist_title}
-          {painting.date_display && <span className="text-ink-muted">, {painting.date_display}</span>}
+          {painting.date_display && <span className="text-muted-foreground">, {painting.date_display}</span>}
         </p>
-        <p className="mt-1 text-sm text-ink-muted">{painting.credit}</p>
+        <p className="mt-1 text-sm text-muted-foreground">{painting.credit}</p>
 
         <div className="mt-8">
-          <h2 className="text-xs font-semibold uppercase tracking-widest text-ink-muted">Colours in this painting</h2>
+          <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Colours in this painting</h2>
           <ul className="mt-3 flex flex-wrap gap-2">
             {painting.swatches.map((s, i) => (
               <li key={i} className="text-center">
-                <span className="block h-12 w-12 rounded-md ring-1 ring-ink/10" style={{ background: s.hex }} />
-                <span className="mt-1 block font-mono text-[10px] uppercase text-ink-muted">{s.hex}</span>
+                <span className="block h-12 w-12 rounded-md ring-1 ring-foreground/10" style={{ background: s.hex }} />
+                <span className="mt-1 block font-mono text-[10px] uppercase text-muted-foreground">{s.hex}</span>
               </li>
             ))}
           </ul>

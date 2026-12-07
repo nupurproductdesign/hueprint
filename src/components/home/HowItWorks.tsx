@@ -14,13 +14,13 @@ export function HowItWorks() {
         </h2>
         <ol className="mt-10 grid gap-6 md:grid-cols-3">
           {STEPS.map((step, i) => (
-            <li key={step.title} className="rounded-xl border border-line bg-paper p-6">
-              <span aria-hidden className="block h-24 rounded-md bg-paper-deep p-4">
+            <li key={step.title} className="rounded-xl border border-border bg-background p-6">
+              <span aria-hidden className="block h-24 rounded-md bg-muted p-4">
                 <StepVisual index={i} />
               </span>
-              <p className="mt-5 text-sm font-semibold tracking-wide text-ink-muted">{["I", "II", "III"][i]}</p>
+              <p className="mt-5 text-sm font-semibold tracking-wide text-muted-foreground">{["I", "II", "III"][i]}</p>
               <h3 className="text-xl font-bold tracking-tight">{step.title}</h3>
-              <p className="mt-1 text-ink-muted">{step.body}</p>
+              <p className="mt-1 text-muted-foreground">{step.body}</p>
             </li>
           ))}
         </ol>
@@ -35,7 +35,7 @@ function StepVisual({ index }: { index: number }) {
     return (
       <span className="flex h-full items-end gap-2">
         {["#7a6232", "#507b9c", "#ad412e", "#c6b08f"].map((c, i) => (
-          <span key={c} className="flex-1 rounded-sm ring-1 ring-ink/10" style={{ background: c, height: `${[70, 100, 55, 85][i]}%` }} />
+          <span key={c} className="flex-1 rounded-sm ring-1 ring-foreground/10" style={{ background: c, height: `${[70, 100, 55, 85][i]}%` }} />
         ))}
       </span>
     );
@@ -45,7 +45,7 @@ function StepVisual({ index }: { index: number }) {
     return (
       <span className="flex h-full items-center gap-2">
         {["Faithful", "Soft", "Bold"].map((label, i) => (
-          <span key={label} className={`rounded-full border px-3 py-1 text-xs font-semibold ${i === 0 ? "border-ink bg-ink text-paper" : "border-ink-muted/40"}`}>
+          <span key={label} className={`rounded-md border px-2 py-0.5 text-xs font-medium ${i === 0 ? "border-foreground bg-foreground text-background" : "border-muted-foreground/40"}`}>
             {label}
           </span>
         ))}
@@ -54,7 +54,7 @@ function StepVisual({ index }: { index: number }) {
   }
   // A snippet of exported CSS.
   return (
-    <span className="block h-full overflow-hidden rounded-sm bg-night p-2 font-mono text-[10px] leading-relaxed text-paper/90">
+    <span className="block h-full overflow-hidden rounded-sm bg-night p-2 font-mono text-[10px] leading-relaxed text-background/90">
       :root {"{"}
       <br />
       &nbsp;&nbsp;--color-primary: #507b9c;

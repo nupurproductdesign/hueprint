@@ -44,14 +44,14 @@ export function Gallery({ paintings }: { paintings: Painting[] }) {
         <h2 id="gallery-title" className="font-display text-5xl leading-none sm:text-6xl">
           The <span className="italic">gallery</span>
         </h2>
-        <p className="mt-3 max-w-xl text-ink-muted">
+        <p className="mt-3 max-w-xl text-muted-foreground">
           <span className="touch:hidden">Hover a painting to see its colours. Click to turn it into a theme.</span>
           <span className="hidden touch:inline">Each strip shows a painting&apos;s colours. Tap one to turn it into a theme.</span>
         </p>
       </div>
 
       {/* Sticky filter bar */}
-      <div className="sticky top-0 z-30 border-y border-line bg-paper/90 backdrop-blur">
+      <div className="sticky top-0 z-30 border-y border-border bg-background/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:px-6">
           <div className="-mx-1 flex flex-1 items-center gap-2 overflow-x-auto px-1 py-1 [scrollbar-width:none]">
             <Chip active={!movement} onClick={() => setFilter("movement", null)}>All</Chip>
@@ -60,14 +60,14 @@ export function Gallery({ paintings }: { paintings: Painting[] }) {
                 {m}
               </Chip>
             ))}
-            <span aria-hidden className="mx-1 h-5 w-px shrink-0 bg-line" />
+            <span aria-hidden className="mx-1 h-5 w-px shrink-0 bg-border" />
             {MOODS.map((m) => (
-              <Chip key={m} active={mood === m} onClick={() => setFilter("mood", m)} variant="mood">
+              <Chip key={m} active={mood === m} onClick={() => setFilter("mood", m)}>
                 {m[0].toUpperCase() + m.slice(1)}
               </Chip>
             ))}
           </div>
-          <Button onClick={surpriseMe} className="shrink-0 rounded-full bg-rosewood font-semibold text-paper hover:-translate-y-px hover:bg-rosewood">
+          <Button onClick={surpriseMe} className="shrink-0">
             Surprise me
           </Button>
         </div>
@@ -75,7 +75,7 @@ export function Gallery({ paintings }: { paintings: Painting[] }) {
 
       <div className="mx-auto max-w-7xl px-4 pb-20 pt-8 sm:px-6">
         {/* Announced to screen readers when filters change. */}
-        <p aria-live="polite" className="mb-6 text-sm text-ink-muted">
+        <p aria-live="polite" className="mb-6 text-sm text-muted-foreground">
           {visible.length} {visible.length === 1 ? "painting" : "paintings"}
         </p>
 
@@ -87,13 +87,13 @@ export function Gallery({ paintings }: { paintings: Painting[] }) {
             ))}
           </div>
         ) : (
-          <div className="rounded-md border border-dashed border-line px-6 py-16 text-center">
+          <div className="rounded-md border border-dashed border-border px-6 py-16 text-center">
             <p className="text-xl font-semibold tracking-tight">Nothing hangs here yet.</p>
-            <p className="mt-2 text-ink-muted">No paintings match both filters. Try another mood or movement.</p>
+            <p className="mt-2 text-muted-foreground">No paintings match both filters. Try another mood or movement.</p>
             <Button
               variant="link"
               onClick={() => router.replace(`${pathname}#gallery`, { scroll: false })}
-              className="mt-6 font-semibold text-rosewood underline"
+              className="mt-6"
             >
               Clear filters
             </Button>
@@ -107,22 +107,20 @@ export function Gallery({ paintings }: { paintings: Painting[] }) {
 function Chip({
   active,
   onClick,
-  variant = "movement",
   children,
 }: {
   active: boolean;
   onClick: () => void;
-  variant?: "movement" | "mood";
   children: React.ReactNode;
 }) {
-  const shape = variant === "mood" ? "rounded-md" : "rounded-full";
   return (
     // shadcn Toggle: a button that stays pressed (aria-pressed) while its filter is on.
     <Toggle
       variant="outline"
       pressed={active}
       onPressedChange={onClick}
-      className={`h-auto shrink-0 border-ink-muted/40 px-3.5 py-1.5 text-ink shadow-none hover:border-ink hover:bg-transparent hover:text-ink data-[state=on]:border-ink data-[state=on]:bg-ink data-[state=on]:text-paper ${shape}`}
+      size="sm"
+      className="shrink-0 px-3 data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground"
     >
       {children}
     </Toggle>

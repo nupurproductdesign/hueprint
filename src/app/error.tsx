@@ -14,12 +14,12 @@ export default function Error({ error, retry }: { error: Error & { digest?: stri
       <h1 className="font-display text-6xl leading-[0.95]">
         The paint <span className="italic">smudged</span>
       </h1>
-      <p className="mt-6 max-w-xl text-lg text-ink-muted">Something went wrong on our side. Try again, or head back to the gallery.</p>
+      <p className="mt-6 max-w-xl text-lg text-muted-foreground">Something went wrong on our side. Try again, or head back to the gallery.</p>
       <div className="mt-10 flex flex-wrap items-center gap-5">
-        <Button size="lg" onClick={() => retry()} className="h-11 rounded-full px-5 font-semibold">
+        <Button size="lg" onClick={() => retry()}>
           Try again
         </Button>
-        <Link href="/#gallery" className="font-semibold underline underline-offset-4 hover:text-rosewood">
+        <Link href="/#gallery" className="font-semibold underline underline-offset-4 hover:text-primary">
           Back to the gallery
         </Link>
       </div>

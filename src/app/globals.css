@@ -2,28 +2,20 @@
 @import "tw-animate-css";
 
 /*
-  Hueprint's own design tokens: the site chrome, NOT the generated themes.
-  Generated themes get their own variables, scoped to the preview containers,
-  so the site never changes colour when a theme does.
+  Site chrome uses shadcn/ui's neutral palette (see :root below). Generated
+  painting themes never touch these; they use their own --t-* variables,
+  scoped to the preview containers, so the site never changes colour.
 
-  Contrast (WCAG, checked):
-    ink on paper            15.3:1  body text
-    ink-muted on paper       6.6:1  secondary text (5.9:1 on paper-deep)
-    rosewood on paper        8.9:1  links, accent text
-    paper on rosewood        8.9:1  text on accent buttons
-    rosewood-light on paper  3.6:1  DECORATION ONLY: stickers, hovers, large display type
-    paper on night          16.7:1  text over the dark hero
-  line is a decorative hairline (1.4:1); use ink-muted for borders that must be seen (inputs).
+  Contrast (WCAG, checked), nudged from shadcn's defaults where they fell short:
+    foreground on background         19.8:1  body text
+    muted-foreground on background    5.3:1  secondary text (4.9:1 on muted); shadcn's #737373 was 4.35:1 on muted
+    destructive on background         4.8:1  error text
+    input on background               3.5:1  form field borders (shadcn's #e5e5e5 was 1.3:1)
+    ring on background                4.7:1  focus outline
+  border is a decorative hairline; use input for borders that must be seen.
 */
 @theme {
-  --color-paper: #f6f1ea;
-  --color-paper-deep: #ede5da;
-  --color-ink: #1f1a17;
-  --color-ink-muted: #5e544d;
-  --color-line: #d9cfc2;
-  --color-rosewood: #7a1f3d;
-  --color-rosewood-light: #b5677d;
-  --color-night: #14110f;
+  --color-night: #0a0a0a; /* the dark hero band */
 
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
@@ -69,32 +61,27 @@
   }
 }
 
-/*
-  shadcn/ui slots, mapped onto the site's own palette so shadcn components
-  look like Hueprint, not like shadcn's defaults. (Generated painting themes
-  never touch these; they use their own --t-* variables.)
-  primary = ink, because the site's solid buttons are ink, not rosewood.
-*/
+/* shadcn/ui "neutral" theme. */
 :root {
-  --radius: 0.5rem;
-  --background: var(--color-paper);
-  --foreground: var(--color-ink);
-  --card: var(--color-paper);
-  --card-foreground: var(--color-ink);
-  --popover: var(--color-paper);
-  --popover-foreground: var(--color-ink);
-  --primary: var(--color-ink);
-  --primary-foreground: var(--color-paper);
-  --secondary: var(--color-paper-deep);
-  --secondary-foreground: var(--color-ink);
-  --muted: var(--color-paper-deep);
-  --muted-foreground: var(--color-ink-muted);
-  --accent: var(--color-paper-deep);
-  --accent-foreground: var(--color-ink);
-  --destructive: var(--color-rosewood);
-  --border: var(--color-line);
-  --input: var(--color-ink-muted); /* inputs must be visible: 6.6:1, not the 1.4:1 hairline */
-  --ring: var(--color-rosewood);
+  --radius: 0.625rem;
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #171717;
+  --muted: #f5f5f5;
+  --muted-foreground: #6b6b6b;
+  --accent: #f5f5f5;
+  --accent-foreground: #171717;
+  --destructive: #e7000b;
+  --border: #e5e5e5;
+  --input: #8a8a8a;
+  --ring: #737373;
 }
 
 @theme inline {
@@ -143,8 +130,8 @@
 }
 
 body {
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background: var(--color-background);
+  color: var(--color-foreground);
   font-family: var(--font-sans);
 }
 
@@ -163,15 +150,15 @@ body:has([data-export-bar]) {
   padding-bottom: 4rem;
 }
 
-/* Selected text in the site's accent instead of the browser's default blue (8.9:1). */
+/* Selected text in the primary colour instead of the browser's default blue. */
 ::selection {
-  background: var(--color-rosewood);
-  color: var(--color-paper);
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
 }
 
-/* One visible focus ring everywhere, in the accent. */
+/* One visible focus ring everywhere, in shadcn's ring colour. */
 :focus-visible {
-  outline: 2px solid var(--color-rosewood);
+  outline: 2px solid var(--color-ring);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -183,16 +170,16 @@ body:has([data-export-bar]) {
   outline: none;
 }
 
-/* Over the dark hero, the ring switches to paper so it stays visible. */
+/* Over the dark hero, the ring switches to white so it stays visible. */
 .on-dark :focus-visible {
-  outline-color: var(--color-paper);
+  outline-color: var(--color-background);
 }
 
 /* Faint hairline grid across the hero, after Winter '26: six columns, two rows. */
 .hairline-grid {
   background-image:
-    linear-gradient(to right, rgb(246 241 234 / 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(246 241 234 / 0.1) 1px, transparent 1px);
+    linear-gradient(to right, rgb(255 255 255 / 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.1) 1px, transparent 1px);
   background-size: calc(100% / 6) 100%, 100% 50%;
 }
 

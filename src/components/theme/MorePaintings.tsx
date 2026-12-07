@@ -13,11 +13,11 @@ export function MorePaintings({ painting }: { painting: Painting }) {
   const picks = [...rotated, ...others.filter((p) => p.movement !== painting.movement)].slice(0, 4);
 
   return (
-    <section aria-labelledby="more-title" className="mt-24 border-t border-line pt-12">
+    <section aria-labelledby="more-title" className="mt-24 border-t border-border pt-12">
       <h2 id="more-title" className="font-display text-3xl sm:text-4xl">
         Try another <span className="italic">painting</span>
       </h2>
-      <p className="mt-2 text-ink-muted">More from {painting.movement}.</p>
+      <p className="mt-2 text-muted-foreground">More from {painting.movement}.</p>
       <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-2 sm:gap-x-6 md:grid-cols-4">
         {picks.map((p, i) => (
           <PaintingCard key={p.id} painting={p} index={i} />
