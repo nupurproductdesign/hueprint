@@ -17,7 +17,7 @@ const IIIF = "https://www.artic.edu/iiif/2";
 // AIC asks API users to identify themselves.
 const HEADERS = {
   "Content-Type": "application/json",
-  "AIC-User-Agent": "hueprint (https://github.com/nupuruiux/hueprint)",
+  "AIC-User-Agent": "hueprint (https://github.com/nupurproductdesign/hueprint)",
 };
 
 const PER_MOVEMENT = 5;

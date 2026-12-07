@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Logo } from "./Logo";
 import { movements, slugify } from "@/lib/paintings";
 
-const REPO = "https://github.com/nupuruiux/hueprint";
+const REPO = "https://github.com/nupurproductdesign/hueprint";
 
 // Footer index: neat columns of underlined links, after Spring '26.
 export function SiteFooter() {
