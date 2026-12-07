@@ -1,3 +1,4 @@
+import { differenceCiede2000 } from "culori";
 import { describe, expect, it } from "vitest";
 import paintings from "../../../data/paintings.json";
 import { contrast } from "./color";
@@ -29,6 +30,23 @@ describe("every painting × direction × mode passes its contrast pairs", () => 
   }
 });
 
+// Faithful, Soft and Bold must be three different themes, not one theme in three shades.
+// ΔE2000 measures how different two colours look: ~2 is barely noticeable, 10+ is clearly a different colour.
+const deltaE = differenceCiede2000();
+describe("the three directions look different from each other", () => {
+  for (const painting of paintings) {
+    it(`${painting.id} · ${painting.title.slice(0, 40)}`, () => {
+      const options = buildOptions(describeSwatches(painting.swatches));
+      for (const mode of MODES) {
+        const primary = (s: Strategy) => options[s][mode].primary.hex;
+        expect(deltaE(primary("faithful"), primary("bold")), `${mode}: faithful vs bold`).toBeGreaterThanOrEqual(12);
+        expect(deltaE(primary("soft"), primary("bold")), `${mode}: soft vs bold`).toBeGreaterThanOrEqual(12);
+        expect(deltaE(primary("faithful"), primary("soft")), `${mode}: faithful vs soft`).toBeGreaterThanOrEqual(8);
+      }
+    });
+  }
+});
+
 const rembrandt = describeSwatches(paintings.find((p) => p.id === 95998)!.swatches);
 const waterLilies = describeSwatches(paintings.find((p) => p.id === 16568)!.swatches);
 
@@ -39,11 +57,10 @@ describe("buildTheme", () => {
     expect(Object.values(theme.primitives.primary)).toContain(picked);
   });
 
-  it("Soft is calmer than Faithful, Bold is more saturated", () => {
+  it("Soft is calmer than Faithful", () => {
     const options = buildOptions(waterLilies);
     const chroma = (s: Strategy) => describeSwatches([{ hex: options[s].light.primary.hex, population: 1 }])[0].c;
     expect(chroma("soft")).toBeLessThan(chroma("faithful"));
-    expect(chroma("bold")).toBeGreaterThanOrEqual(chroma("faithful"));
   });
 
   it("Bold body text reaches AAA (7:1)", () => {
