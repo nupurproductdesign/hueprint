@@ -170,6 +170,16 @@ body:has([data-export-bar]) {
   outline: none;
 }
 
+/* Inside the theme preview, solid buttons use the theme's own hover and
+   pressed colours (on-primary is checked against both) instead of shadcn's
+   generic "primary at 90%". */
+[data-preview] [data-slot="button"][data-variant="default"]:hover {
+  background-color: var(--t-primary-hover);
+}
+[data-preview] [data-slot="button"][data-variant="default"]:active {
+  background-color: var(--t-primary-pressed);
+}
+
 /* Over the dark hero, the ring switches to white so it stays visible. */
 .on-dark :focus-visible {
   outline-color: var(--color-background);

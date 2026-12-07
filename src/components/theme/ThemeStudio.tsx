@@ -6,7 +6,7 @@ import { buildOptions, describeSwatches, type Mode, type Role, type Strategy } f
 import { parseThemeState, serializeThemeState, type ThemeState } from "@/lib/theme-url";
 import { ExportPanel } from "./ExportPanel";
 import { OptionTiles } from "./OptionTiles";
-import { LivePreview } from "./preview/LivePreview";
+import { ThemePreview } from "./preview/ThemePreview";
 import { TokenPanel } from "./TokenPanel";
 
 // The interactive part of the theme page. All state lives in the URL, so
@@ -47,8 +47,16 @@ export function ThemeStudio({ title, swatches: raw, shareable = true }: Props) {
           mode={state.mode}
           onSelect={(strategy: Strategy) => update({ strategy })}
         />
-        {/* Right after the tiles, so you see the dashboard react as you pick. */}
-        <LivePreview tokens={theme[state.mode]} mode={state.mode} onModeChange={(mode) => update({ mode })} />
+        {/* Right after the tiles, so you see the screens react as you pick. */}
+        <ThemePreview
+          tokens={theme[state.mode]}
+          mode={state.mode}
+          preview={state.preview}
+          device={state.device}
+          onModeChange={(mode) => update({ mode })}
+          onPreviewChange={(preview) => update({ preview })}
+          onDeviceChange={(device) => update({ device })}
+        />
         <TokenPanel
           theme={theme}
           mode={state.mode}

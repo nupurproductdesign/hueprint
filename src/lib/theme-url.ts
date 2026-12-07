@@ -4,10 +4,16 @@
 // mode   which mode the token list shows (light is the default)
 // lock   roles locked in light mode, as role_hex pairs joined by "."
 // dlock  the same for dark mode
+// p      which preview tab is open (cards is the default)
+// device mobile shows the preview in a phone frame (desktop is the default)
 // "_" and "." are used because URLs keep them as they are, so links stay readable.
 import { ROLES, type Locks, type Mode, type Role, type Strategy } from "@/lib/theme";
 
-export type ThemeState = { strategy: Strategy; mode: Mode; locks: Locks };
+export const PREVIEWS = ["cards", "dashboard", "application", "marketing"] as const;
+export type Preview = (typeof PREVIEWS)[number];
+export type Device = "desktop" | "mobile";
+
+export type ThemeState = { strategy: Strategy; mode: Mode; locks: Locks; preview: Preview; device: Device };
 
 const STRATEGIES: Strategy[] = ["faithful", "soft", "bold"];
 const HEX = /^[0-9a-f]{6}$/i;
@@ -18,6 +24,8 @@ export function parseThemeState(params: URLSearchParams): ThemeState {
     strategy: STRATEGIES.includes(v as Strategy) ? (v as Strategy) : "faithful",
     mode: params.get("mode") === "dark" ? "dark" : "light",
     locks: { light: parseLocks(params.get("lock")), dark: parseLocks(params.get("dlock")) },
+    preview: PREVIEWS.includes(params.get("p") as Preview) ? (params.get("p") as Preview) : "cards",
+    device: params.get("device") === "mobile" ? "mobile" : "desktop",
   };
 }
 
@@ -29,6 +37,8 @@ export function serializeThemeState(state: ThemeState, params = new URLSearchPar
   set("mode", state.mode === "light" ? null : state.mode);
   set("lock", formatLocks(state.locks.light));
   set("dlock", formatLocks(state.locks.dark));
+  set("p", state.preview === "cards" ? null : state.preview);
+  set("device", state.device === "desktop" ? null : state.device);
   return next;
 }
 
