@@ -2,8 +2,8 @@ import type { Mode, ModeTokens, Strategy, Theme } from "@/lib/theme";
 
 const COPY: Record<Strategy, { name: string; blurb: string }> = {
   faithful: { name: "Faithful", blurb: "As close to the painting as possible, contrast-fixed." },
-  soft: { name: "Soft", blurb: "Lower chroma, airy surfaces. Calm." },
-  bold: { name: "Bold", blurb: "The most saturated colour, darker surfaces, AAA text." },
+  soft: { name: "Soft", blurb: "A quieter second colour, airy surfaces. Calm." },
+  bold: { name: "Bold", blurb: "A contrasting colour family, darker surfaces, AAA text." },
 };
 
 type Props = {

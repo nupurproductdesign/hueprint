@@ -27,21 +27,21 @@ type StrategyConfig = {
   neutralChroma: number; // how much of the painting's hue tints the greys
   statusChroma: number; // multiplies success / warning / danger chroma
   textTarget: number; // contrast target for body text
-  pickBy: "coverage" | "chroma"; // how the primary is chosen
   light: Record<NeutralRole, NeutralPick>;
   dark: Record<NeutralRole, NeutralPick>;
 };
 
-// The three directions. Faithful keeps the painting's colours as they are;
-// Soft lowers chroma for calm, airy surfaces; Bold takes the most saturated
-// colour, darker surfaces and AAA text.
+// The three directions, each built around a different hue family from the
+// painting (pickFamilies, below). Faithful keeps the painting's main colour as
+// it is; Soft takes a quieter colour, lowers its chroma and keeps surfaces
+// airy; Bold takes the most vivid colour from a different hue family, with
+// darker surfaces and AAA text.
 const STRATEGIES: Record<Strategy, StrategyConfig> = {
   faithful: {
     primaryChroma: 1,
     neutralChroma: 0.012,
     statusChroma: 1,
     textTarget: 4.5,
-    pickBy: "coverage",
     light: { background: 100, surface: 50, "surface-raised": "white", border: 300, text: 900, "text-muted": 600 },
     dark: { background: 950, surface: 900, "surface-raised": 800, border: 700, text: 50, "text-muted": 300 },
   },
@@ -51,7 +51,6 @@ const STRATEGIES: Record<Strategy, StrategyConfig> = {
     neutralChroma: 0.008,
     statusChroma: 0.75,
     textTarget: 4.5,
-    pickBy: "coverage",
     light: { background: 50, surface: "white", "surface-raised": "white", border: 200, text: 800, "text-muted": 500 },
     dark: { background: 900, surface: 800, "surface-raised": 700, border: 600, text: 100, "text-muted": 300 },
   },
@@ -61,7 +60,6 @@ const STRATEGIES: Record<Strategy, StrategyConfig> = {
     neutralChroma: 0.02,
     statusChroma: 1.15,
     textTarget: 7,
-    pickBy: "chroma",
     light: { background: 200, surface: 100, "surface-raised": 50, border: 400, text: 950, "text-muted": 700 },
     dark: { background: 950, surface: 900, "surface-raised": 800, border: 600, text: 50, "text-muted": 200 },
   },
@@ -72,6 +70,10 @@ const STATUS_HUES = { success: 145, warning: 80, danger: 25 } as const;
 
 const MONOCHROME_CHROMA = 0.04; // below this everywhere, an image counts as monochrome
 const MIN_COVERAGE = 0.02; // ignore specks covering less than 2% of the image
+const COLOURFUL = 0.03; // chroma below this reads as grey, not as a hue
+const BOLD_HUE_GAP = 45; // degrees: Bold's hue family vs Faithful's
+const SOFT_HUE_GAP = 30; // degrees: Soft's colour vs the other two
+const SOFT_MIN_CHROMA = 0.05; // Soft calms its colour further, so it must start with real colour
 
 // Every pair that must be readable. Exported so tests can check them all.
 export function requiredPairs(strategy: Strategy): Pair[] {
@@ -118,23 +120,61 @@ function stateAndFocusPairs(): Pair[] {
 
 // Brief, step 2: "the most saturated colour that covers a decent part of the
 // image". Score = chroma × √coverage, so a vivid speck can't beat a colour
-// that shapes the painting. Bold just takes the most saturated colour.
-export function pickPrimary(swatches: Swatch[], pickBy: "coverage" | "chroma" = "coverage"): Swatch {
+// that shapes the painting. If that pick is still grey (the colour lives in a
+// small patch, like the blue in Cabin in the Cotton), take the most colourful
+// swatch instead: a grey brand colour is faithful to nothing.
+export function pickPrimary(swatches: Swatch[]): Swatch {
   const pool = swatches.filter((s) => s.coverage >= MIN_COVERAGE);
   const candidates = pool.length ? pool : swatches;
-  const score = (s: Swatch) => (pickBy === "chroma" ? s.c : s.c * Math.sqrt(s.coverage));
-  return candidates.reduce((best, s) => (score(s) > score(best) ? s : best), candidates[0]);
+  const score = (s: Swatch) => s.c * Math.sqrt(s.coverage);
+  const pick = candidates.reduce((best, s) => (score(s) > score(best) ? s : best), candidates[0]);
+  if (pick.c >= COLOURFUL) return pick;
+  return swatches.reduce((best, s) => (s.c > best.c ? s : best), swatches[0]);
 }
 
+// Monochrome = no swatch of any size is colourful. A small patch counts:
+// in Rembrandt's Old Man with a Gold Chain the gold chain IS the colour story,
+// even though it covers little of the canvas.
 export function isMonochrome(swatches: Swatch[]): boolean {
-  const pool = swatches.filter((s) => s.coverage >= MIN_COVERAGE);
-  return (pool.length ? pool : swatches).every((s) => s.c < MONOCHROME_CHROMA);
+  return swatches.every((s) => s.c < MONOCHROME_CHROMA);
+}
+
+// One colour per direction, from different hue families where the painting
+// has them, so Faithful, Soft and Bold are three different themes rather than
+// one colour at three strengths.
+// - faithful: the painting's main colour (chroma × √coverage)
+// - bold: the most vivid colour at least 45° of hue away from faithful's
+// - soft: the best-covering colour at least 30° away from both others, with
+//   enough colour to survive being calmed (a near-grey would land on faithful's)
+// null = the painting has no such colour; buildTheme falls back.
+export function pickFamilies(swatches: Swatch[]): { faithful: Swatch; bold: Swatch | null; soft: Swatch | null } {
+  const faithful = pickPrimary(swatches);
+  const colourful = swatches.filter((s) => s.c >= COLOURFUL && s.hex !== faithful.hex);
+  const best = (pool: Swatch[], score: (s: Swatch) => number) =>
+    pool.length ? pool.reduce((a, s) => (score(s) > score(a) ? s : a), pool[0]) : null;
+  const bold = best(colourful.filter((s) => hueDistance(s.h, faithful.h) >= BOLD_HUE_GAP), (s) => s.c);
+  const soft = best(
+    colourful.filter(
+      (s) =>
+        s !== bold &&
+        s.c >= SOFT_MIN_CHROMA &&
+        hueDistance(s.h, faithful.h) >= SOFT_HUE_GAP &&
+        (!bold || hueDistance(s.h, bold.h) >= SOFT_HUE_GAP),
+    ),
+    (s) => Math.sqrt(s.coverage) + s.l,
+  );
+  return { faithful, bold, soft };
 }
 
 // Applies a direction's chroma and lightness to a colour from the painting.
 function shape(color: Oklch, config: StrategyConfig): Oklch {
   const l = config.primaryLightness === undefined ? color.l : color.l + (config.primaryLightness - color.l) * 0.5;
   return { l, c: color.c * config.primaryChroma, h: color.h };
+}
+
+// Soft's fallback colour must not fade to grey, or it lands back on Faithful's.
+function keepColour(color: Oklch): Oklch {
+  return { ...color, c: Math.max(color.c, 0.06) };
 }
 
 // Next-best colours for secondary and accent: colourful enough, and at least
@@ -155,15 +195,36 @@ export function buildTheme(swatches: Swatch[], strategy: Strategy, locks: Locks 
   const config = STRATEGIES[strategy];
   const monochrome = isMonochrome(swatches);
   const faithful = strategy === "faithful";
-  const chosen = pickPrimary(swatches, config.pickBy);
+  const families = pickFamilies(swatches);
+  const main = families.faithful;
+  const chosen = strategy === "bold" ? (families.bold ?? main) : strategy === "soft" ? (families.soft ?? main) : main;
 
-  // Low-colour images still get a theme: neutrals plus one accent. The
-  // accent takes the image's faint tint if it has one (sepia → warm).
+  // Monochrome images still get a theme: neutrals plus one accent, which
+  // takes the image's faint tint if it has one (sepia → warm). Each
+  // direction gets its own accent: Faithful the tint, Soft a muted
+  // neighbouring hue (45° on), Bold the tint's complement.
+  const tint = main.c > 0.01 ? main.h : 260;
+  const monochromeBase: Record<Strategy, Oklch> = {
+    faithful: { l: 0.5, c: 0.12, h: tint },
+    soft: { l: 0.62, c: 0.07, h: (tint + 45) % 360 },
+    bold: { l: 0.48, c: 0.16, h: (tint + 180) % 360 },
+  };
+  // When the painting lacks a second or third hue family:
+  // - Bold uses the complement of the main hue, so it is still clearly different;
+  // - Soft moves to a neighbouring hue (45° from the main one, on the side away
+  //   from Bold) and keeps a little colour (chroma 0.06) after calming, so it stays
+  //   in harmony with the painting but reads as its own theme.
+  const missing = (strategy === "bold" && !families.bold) || (strategy === "soft" && !families.soft);
+  const boldHue = families.bold ? families.bold.h : (main.h + 180) % 360;
+  const awayFromBold = hueDelta(main.h, boldHue) > 0 ? -1 : 1;
+  const fallbackHue = strategy === "bold" ? (main.h + 180) % 360 : (main.h + 45 * awayFromBold + 360) % 360;
   const primaryBase: Oklch = monochrome
-    ? { l: 0.5, c: 0.12, h: chosen.c > 0.01 ? chosen.h : 260 }
+    ? monochromeBase[strategy]
     : faithful
       ? { l: chosen.l, c: chosen.c, h: chosen.h }
-      : shape(chosen, config);
+      : missing
+        ? keepColour(shape({ l: main.l, c: Math.max(main.c, 0.1), h: fallbackHue }, config))
+        : shape(chosen, config);
   const primary = buildScale(primaryBase, faithful && !monochrome);
 
   // Secondary and accent from the painting, or from the primary's own scale

@@ -20,7 +20,7 @@ Palette tools stop at swatches. They pull five colours from an image but don't t
 
 - **A gallery of 40 paintings** from the Art Institute of Chicago, filterable by movement and mood. Hover a painting to see its colours before you commit.
 - **"Redlines on a masterpiece".** The hero rotates through portraits, with Figma-style annotations pointing to the exact spot each theme colour comes from. An eyedropper loupe lets you sample any pixel.
-- **Three directions per image:** Faithful (true to the painting), Soft (calm, low chroma) and Bold (most saturated colour, AAA text).
+- **Three directions per image:** Faithful (true to the painting), Soft (a quieter second colour) and Bold (a contrasting colour family, AAA text) — each built on a different hue.
 - **17 semantic tokens** (`background`, `surface`, `text`, `primary`, `on-primary`, hover and pressed states, status colours…) built on 50–950 colour scales, in light **and** dark.
 - **Automatic contrast fixing**, with a plain-English "What we fixed" note: *"Darkened text-muted from #8a7f86 to #6e636a to pass AA (4.5:1) on background."*
 - **Lock or swap any colour.** Everything else regenerates around it.
