@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { UploadProvider } from "@/components/upload/UploadProvider";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 
 // Primary: Newsreader, the editorial serif for headlines, painting titles and
@@ -44,13 +45,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <UploadProvider>
-          <SiteHeader />
-          <main id="main" className="flex flex-1 flex-col">
-            {children}
-          </main>
-          <SiteFooter />
-        </UploadProvider>
+        {/* One provider so every tooltip shares the same open delay. */}
+        <TooltipProvider delayDuration={300}>
+          <UploadProvider>
+            <SiteHeader />
+            <main id="main" className="flex flex-1 flex-col">
+              {children}
+            </main>
+            <SiteFooter />
+          </UploadProvider>
+        </TooltipProvider>
       </body>
     </html>
   );

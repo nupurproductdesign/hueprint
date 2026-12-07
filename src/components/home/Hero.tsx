@@ -55,7 +55,7 @@ export function Hero({ startIndex }: { startIndex: number }) {
                 className="group flex items-baseline justify-between py-0.5 text-base font-semibold leading-tight tracking-tight"
               >
                 <span className="underline-offset-4 group-hover:underline">{m}</span>
-                <span className="font-display text-sm font-normal text-paper/70">{toRoman(i + 1)}</span>
+                <span className="text-xs font-medium tracking-wide text-paper/70">{toRoman(i + 1)}</span>
               </Link>
             </li>
           ))}

@@ -13,7 +13,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="max-w-sm space-y-3">
           <Logo />
-          <p className="font-display text-xl leading-snug text-ink-muted">
+          <p className="text-lg font-medium leading-snug text-ink-muted">
             Any painting, a UI theme you can actually ship.
           </p>
         </div>

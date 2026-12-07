@@ -4,6 +4,7 @@ import { useState } from "react";
 import { describeFix, STEPS, type Mode, type Role, type Swatch, type Theme } from "@/lib/theme";
 import { ModeToggle } from "./ModeToggle";
 import { RoleRow } from "./RoleRow";
+import { Button } from "@/components/ui/button";
 
 const GROUPS: { title: string; roles: Role[] }[] = [
   { title: "Surfaces", roles: ["background", "surface", "surface-raised", "border"] },
@@ -47,9 +48,9 @@ export function TokenPanel({ theme, mode, swatches, locks, onModeChange, onLock,
         </div>
         <div className="flex items-center gap-3">
           {lockCount > 0 && (
-            <button type="button" onClick={onResetLocks} className="text-sm font-medium text-rosewood underline underline-offset-4">
+            <Button variant="link" onClick={onResetLocks} className="px-0 text-rosewood underline">
               Unlock all ({lockCount})
-            </button>
+            </Button>
           )}
           <ModeToggle mode={mode} onChange={onModeChange} />
         </div>

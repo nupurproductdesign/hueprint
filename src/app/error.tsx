@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
+import { Button } from "@/components/ui/button";
 
 // Shown if something unexpected breaks while rendering a page.
 export default function Error({ error, retry }: { error: Error & { digest?: string }; retry: () => void }) {
@@ -15,9 +16,9 @@ export default function Error({ error, retry }: { error: Error & { digest?: stri
       </h1>
       <p className="mt-6 max-w-xl text-lg text-ink-muted">Something went wrong on our side. Try again, or head back to the gallery.</p>
       <div className="mt-10 flex flex-wrap items-center gap-5">
-        <button type="button" onClick={() => retry()} className="rounded-full bg-ink px-5 py-3 text-sm font-semibold text-paper">
+        <Button size="lg" onClick={() => retry()} className="h-11 rounded-full px-5 font-semibold">
           Try again
-        </button>
+        </Button>
         <Link href="/#gallery" className="font-semibold underline underline-offset-4 hover:text-rosewood">
           Back to the gallery
         </Link>

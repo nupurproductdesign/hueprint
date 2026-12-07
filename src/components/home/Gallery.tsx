@@ -3,6 +3,8 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { movements, slugify, type Painting } from "@/lib/paintings";
 import { PaintingCard } from "./PaintingCard";
+import { Button } from "@/components/ui/button";
+import { Toggle } from "@/components/ui/toggle";
 
 const MOODS = ["warm", "cool", "vivid", "muted"] as const;
 
@@ -65,13 +67,9 @@ export function Gallery({ paintings }: { paintings: Painting[] }) {
               </Chip>
             ))}
           </div>
-          <button
-            type="button"
-            onClick={surpriseMe}
-            className="shrink-0 rounded-full bg-rosewood px-4 py-2 text-sm font-semibold text-paper transition-transform hover:-translate-y-px"
-          >
+          <Button onClick={surpriseMe} className="shrink-0 rounded-full bg-rosewood font-semibold text-paper hover:-translate-y-px hover:bg-rosewood">
             Surprise me
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -90,15 +88,15 @@ export function Gallery({ paintings }: { paintings: Painting[] }) {
           </div>
         ) : (
           <div className="rounded-md border border-dashed border-line px-6 py-16 text-center">
-            <p className="font-display text-3xl italic">Nothing hangs here yet.</p>
+            <p className="text-xl font-semibold tracking-tight">Nothing hangs here yet.</p>
             <p className="mt-2 text-ink-muted">No paintings match both filters. Try another mood or movement.</p>
-            <button
-              type="button"
+            <Button
+              variant="link"
               onClick={() => router.replace(`${pathname}#gallery`, { scroll: false })}
-              className="mt-6 text-sm font-semibold text-rosewood underline underline-offset-4"
+              className="mt-6 font-semibold text-rosewood underline"
             >
               Clear filters
-            </button>
+            </Button>
           </div>
         )}
       </div>
@@ -119,15 +117,14 @@ function Chip({
 }) {
   const shape = variant === "mood" ? "rounded-md" : "rounded-full";
   return (
-    <button
-      type="button"
-      aria-pressed={active}
-      onClick={onClick}
-      className={`shrink-0 whitespace-nowrap border px-3.5 py-1.5 text-sm font-medium transition-colors ${shape} ${
-        active ? "border-ink bg-ink text-paper" : "border-ink-muted/40 text-ink hover:border-ink"
-      }`}
+    // shadcn Toggle: a button that stays pressed (aria-pressed) while its filter is on.
+    <Toggle
+      variant="outline"
+      pressed={active}
+      onPressedChange={onClick}
+      className={`h-auto shrink-0 border-ink-muted/40 px-3.5 py-1.5 text-ink shadow-none hover:border-ink hover:bg-transparent hover:text-ink data-[state=on]:border-ink data-[state=on]:bg-ink data-[state=on]:text-paper ${shape}`}
     >
       {children}
-    </button>
+    </Toggle>
   );
 }
