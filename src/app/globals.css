@@ -26,7 +26,24 @@
   --default-transition-duration: 250ms;
   --default-transition-timing-function: var(--ease-soft);
 
+  --animate-draw: draw 0.7s var(--ease-soft) both;
+  --animate-pop: pop 0.4s var(--ease-soft) both;
+  --animate-label: label 0.4s var(--ease-soft) both;
   --animate-mix: mix 1.4s var(--ease-soft) infinite alternate;
+
+  /* Hero redlines: the leader line draws in, the spot pops, the label fades up. */
+  @keyframes draw {
+    from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  }
+  @keyframes pop {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  @keyframes label {
+    from { opacity: 0; translate: 0 6px; }
+    to { opacity: 1; translate: 0 0; }
+  }
 
   /* Mixing paint: from a swirl (rotate out to a ring) to a tidy swatch slot. */
   @keyframes mix {

@@ -19,7 +19,7 @@ Palette tools stop at swatches. They pull five colours from an image but don't t
 ![Hero: a full-bleed portrait with the headline "Every image is a palette waiting" in the bottom-left corner](docs/screenshots/hero.jpg)
 
 - **A gallery of 40 paintings** from the Art Institute of Chicago, filterable by movement and mood. Hover a painting to see its colours before you commit.
-- **A painting, full bleed.** The hero rotates through portraits behind a bold headline, pausing when you hover. An eyedropper loupe lets you sample any pixel.
+- **A painting, full bleed.** The hero rotates through portraits behind a bold headline, pausing when you hover. Spec-style redlines point to where the theme's primary, text and surface colours sit in each painting, and an eyedropper loupe lets you sample any pixel.
 - **Three directions per image:** Faithful (true to the painting), Soft (a quieter second colour) and Bold (a contrasting colour family, AAA text) — each built on a different hue.
 - **17 semantic tokens** (`background`, `surface`, `text`, `primary`, `on-primary`, hover and pressed states, status colours…) built on 50–950 colour scales, in light **and** dark.
 - **Automatic contrast fixing**, with a plain-English "What we fixed" note: *"Darkened text-muted from #8a7f86 to #6e636a to pass AA (4.5:1) on background."*
@@ -94,7 +94,7 @@ No environment variables are needed for the current version. `.env.example` list
 src/
   app/                  routes: home, /theme/[id], /theme/upload, 404, error
   components/
-    home/               hero, loupe, gallery, upload, how it works
+    home/               hero, redlines, loupe, gallery, upload, how it works
     theme/              option tiles, token panel, export panel, live preview
     upload/             drop zone and upload state
   lib/

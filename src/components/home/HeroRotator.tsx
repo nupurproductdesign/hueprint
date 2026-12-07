@@ -6,6 +6,7 @@ import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { HeroLoupe } from "./HeroLoupe";
+import { HeroRedlines, type RedlineRole } from "./HeroRedlines";
 
 export type HeroSlide = {
   id: number;
@@ -14,6 +15,7 @@ export type HeroSlide = {
   focus: string;
   title: string;
   date: string;
+  roles: RedlineRole[];
 };
 
 const ROTATE_MS = 10 * 1000; // next painting every 10 seconds
@@ -112,13 +114,15 @@ export function HeroRotator({ slides, startIndex, children }: Props) {
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-night/90 via-night/35 to-night/10" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-night/60 via-transparent to-transparent" />
 
+      {/* Spec-style callouts: where the theme's colours sit in the painting. */}
+      <HeroRedlines src={slide.src} objectPosition={slide.focus} roles={slide.roles} />
       <HeroLoupe src={slide.src} objectPosition={slide.focus} />
 
       {/* Bottom row. Left: headline, subtext, calls to action. Right: credit.
           items-end + a right block as tall as the button (h-9) puts the
           credit on the same centre line as the button. */}
       <div data-no-loupe className="relative z-10 mt-auto flex w-full flex-wrap items-end justify-between gap-x-10 gap-y-4 sm:flex-nowrap px-4 pb-16 sm:px-16">
-        <div className="w-full max-w-xl sm:w-[min(36rem,60%)] sm:shrink-0">
+        <div data-hero-text className="w-full max-w-xl sm:w-[min(36rem,60%)] sm:shrink-0">
           {children}
           <div className="mt-7">
             <Link href={`/theme/${slide.id}`} className={buttonVariants({ variant: "secondary" })}>
@@ -127,7 +131,7 @@ export function HeroRotator({ slides, startIndex, children }: Props) {
           </div>
         </div>
 
-        <div className="ml-auto flex h-9 min-w-0 items-center gap-3 text-xs leading-tight text-background/80">
+        <div data-hero-text className="ml-auto flex h-9 min-w-0 items-center gap-3 text-xs leading-tight text-background/80">
           {/* Credit in two lines: painting title, then year and source.
               Hidden on phones but still read out by screen readers. */}
           <p className="sr-only min-w-0 max-w-md text-right sm:not-sr-only">

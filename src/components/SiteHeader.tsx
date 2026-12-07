@@ -7,7 +7,6 @@ import { buttonVariants } from "@/components/ui/button";
 
 const NAV = [
   { href: "/#gallery", label: "Gallery" },
-  { href: "/#upload", label: "Upload" },
   { href: "/#how-it-works", label: "How it works" },
 ];
 
