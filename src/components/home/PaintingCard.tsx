@@ -16,7 +16,7 @@ export function PaintingCard({ painting, index }: { painting: Painting; index: n
       className={`group mb-6 block break-inside-avoid transition duration-300 motion-safe:hover:-translate-y-1 ${tilt}`}
     >
       <figure>
-        <div className="relative overflow-hidden rounded-sm bg-paper-deep shadow-sm transition-shadow duration-300 group-hover:shadow-xl">
+        <div className="relative overflow-hidden rounded-sm bg-muted shadow-sm transition-shadow duration-300 group-hover:shadow-xl">
           <Image
             src={imageUrl(painting)}
             alt={altText(painting)}
@@ -28,7 +28,7 @@ export function PaintingCard({ painting, index }: { painting: Painting; index: n
 
           {/* Hover / focus reveal (devices that can hover). */}
           <div className="absolute inset-x-0 bottom-0 translate-y-full transition-transform duration-300 group-hover:translate-y-0 group-focus-visible:translate-y-0 touch:hidden">
-            <span className="mx-auto mb-3 block w-max rounded-full bg-paper px-4 py-2 text-sm font-semibold text-ink shadow-lg">
+            <span className="mx-auto mb-3 block w-max rounded-md bg-background px-4 py-2 text-sm font-medium text-foreground shadow-sm">
               Generate palette →
             </span>
             <span className="flex h-9">
@@ -48,10 +48,10 @@ export function PaintingCard({ painting, index }: { painting: Painting; index: n
 
         <figcaption className="mt-3 text-sm leading-snug">
           <span className="block font-display text-lg italic leading-tight">{painting.title}</span>
-          <span className="block text-ink-muted">
+          <span className="block text-muted-foreground">
             {painting.artist_title}{painting.date_display ? `, ${painting.date_display}` : ""}
           </span>
-          <span className="block text-xs text-ink-muted">Art Institute of Chicago</span>
+          <span className="block text-xs text-muted-foreground">Art Institute of Chicago</span>
         </figcaption>
       </figure>
     </Link>

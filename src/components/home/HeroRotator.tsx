@@ -91,7 +91,7 @@ export function HeroRotator({ slides, startIndex, children }: Props) {
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false);
       }}
-      className="on-dark relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-night text-paper"
+      className="on-dark relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-night text-background"
     >
       {/* Mounted: the current painting, the previous one (while it fades out),
           and the next one (loading invisibly, ready for its fade-in).
@@ -118,32 +118,32 @@ export function HeroRotator({ slides, startIndex, children }: Props) {
       <HeroLoupe src={slide.src} objectPosition={slide.focus} />
       <HeroRedlines src={slide.src} objectPosition={slide.focus} roles={slide.roles} />
 
-      <div data-no-loupe data-hero-frame className="relative z-10 mx-4 mb-16 mt-auto border border-paper/70 bg-night/40 p-6 backdrop-blur-[3px] sm:mx-auto sm:max-w-md sm:p-8 lg:my-auto lg:ml-[7vw] lg:max-w-[30rem]">
+      <div data-no-loupe data-hero-frame className="relative z-10 mx-4 mb-16 mt-auto border border-background/70 bg-night/40 p-6 backdrop-blur-[3px] sm:mx-auto sm:max-w-md sm:p-8 lg:my-auto lg:ml-[7vw] lg:max-w-[30rem]">
         {children}
 
         <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
           <Link
             href={`/theme/${slide.id}`}
-            className="relative rounded-full px-5 py-3 text-sm font-semibold shadow-lg transition hover:-translate-y-0.5"
+            className="relative inline-flex h-10 items-center rounded-md px-6 text-sm font-medium shadow-sm transition-opacity hover:opacity-90"
             style={{ background: slide.buttonBg, color: slide.buttonText }}
           >
             Generate from this painting
             {/* Sticker label, slightly rotated. */}
-            <span aria-hidden className="absolute -right-3 -top-3 rotate-12 rounded-sm bg-paper px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-ink shadow">
+            <span aria-hidden className="absolute -right-3 -top-3 rotate-12 rounded-sm bg-background px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-foreground shadow">
               Try me
             </span>
           </Link>
         </div>
       </div>
 
-      <div data-no-loupe className="absolute bottom-4 right-4 z-10 flex items-center gap-3 text-xs leading-snug text-paper/80">
+      <div data-no-loupe className="absolute bottom-4 right-4 z-10 flex items-center gap-3 text-xs leading-snug text-background/80">
         <p className="hidden max-w-xs text-right sm:block">{slide.credit}</p>
         <p className="sr-only sm:hidden">{slide.credit}</p>
         <button
           type="button"
           onClick={() => setChoice(userPaused ? "playing" : "paused")}
           aria-label={userPaused ? "Resume painting rotation" : "Pause painting rotation"}
-          className="flex shrink-0 items-center gap-1.5 rounded-full border border-paper/50 px-2.5 py-1 font-medium text-paper hover:border-paper"
+          className="flex shrink-0 items-center gap-1.5 rounded-md border border-background/50 px-2.5 py-1 font-medium text-background hover:border-background"
         >
           <span aria-hidden>{userPaused ? "▶" : "❚❚"}</span>
           <span>

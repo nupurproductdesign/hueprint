@@ -12,7 +12,7 @@ const TABS = ["Home", "Invoices", "Clients", "Profile"];
 // only, nothing navigates.
 export function MobilePreview() {
   return (
-    <div className="mx-auto w-[300px] rounded-[2.5rem] border-[10px] border-ink bg-ink shadow-2xl">
+    <div className="mx-auto w-[300px] rounded-[2.5rem] border-[10px] border-foreground bg-foreground shadow-2xl">
       <div className="flex h-[580px] flex-col overflow-hidden rounded-[1.75rem] bg-(--t-background) text-sm text-(--t-text)">
         {/* Header */}
         <div className="flex items-center justify-between bg-(--t-surface) px-4 pb-3 pt-5">

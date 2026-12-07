@@ -35,7 +35,7 @@ export function MixingPaint({ colors = FALLBACK, label = "Mixing paint…" }: { 
           }),
         )}
       </div>
-      <p className="text-lg font-medium text-ink-muted">{label}</p>
+      <p className="text-lg font-medium text-muted-foreground">{label}</p>
     </div>
   );
 }

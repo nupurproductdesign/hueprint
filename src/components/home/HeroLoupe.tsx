@@ -107,21 +107,21 @@ export function HeroLoupe({ src, objectPosition }: Props) {
       <div
         ref={loupeRef}
         aria-hidden
-        className="absolute left-0 top-0 rounded-full border-[6px] bg-night bg-no-repeat opacity-0 shadow-[0_12px_32px_rgba(0,0,0,0.5)] outline-2 outline-paper transition-opacity duration-200"
+        className="absolute left-0 top-0 rounded-full border-[6px] bg-night bg-no-repeat opacity-0 shadow-[0_12px_32px_rgba(0,0,0,0.5)] outline-2 outline-background transition-opacity duration-200"
         style={{ width: SIZE, height: SIZE }}
       >
         {/* Crosshair dot marks the sampled pixel. */}
-        <span className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-paper ring-1 ring-night" />
+        <span className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-background ring-1 ring-night" />
         <span
           ref={labelRef}
-          className="absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-paper px-2.5 py-1 font-mono text-xs font-semibold text-ink"
+          className="absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-background px-2.5 py-1 font-mono text-xs font-semibold text-foreground"
         />
       </div>
 
       {/* Picks row only on wide screens: below lg the frame fills the width and there's no free space. */}
       {pins.length > 0 && (
         <div data-no-loupe className="pointer-events-auto absolute bottom-16 right-4 hidden flex-col items-end gap-2 lg:flex">
-          <p className="text-xs font-semibold uppercase tracking-widest text-paper/80">
+          <p className="text-xs font-semibold uppercase tracking-widest text-background/80">
             Your picks · click to copy
           </p>
           <ul className="flex gap-1.5">
@@ -131,7 +131,7 @@ export function HeroLoupe({ src, objectPosition }: Props) {
                   type="button"
                   onClick={() => copy(hex)}
                   className="h-11 w-16 rounded-md px-1.5 pt-5 text-left font-mono text-[10px] uppercase shadow-lg transition-transform hover:-translate-y-0.5"
-                  style={{ background: hex, color: contrast("#ffffff", hex) >= contrast("#1f1a17", hex) ? "#ffffff" : "#1f1a17" }}
+                  style={{ background: hex, color: contrast("#ffffff", hex) >= contrast("#0a0a0a", hex) ? "#ffffff" : "#0a0a0a" }}
                   aria-label={`Copy ${hex.toUpperCase()}`}
                 >
                   {copied === hex ? "Copied" : hex}

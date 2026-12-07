@@ -67,7 +67,7 @@ export function DropZone({ compact = false }: { compact?: boolean }) {
       onDragLeave={() => setDragging(false)}
       onDrop={onDrop}
       className={`relative rounded-xl border-2 border-dashed text-center transition-colors ${compact ? "px-6 py-10" : "px-6 py-16 sm:py-24"} ${
-        dragging ? "border-rosewood bg-rosewood/5" : error ? "border-rosewood" : "border-ink-muted/50 bg-paper"
+        dragging ? "border-primary bg-primary/5" : error ? "border-destructive" : "border-muted-foreground/50 bg-background"
       }`}
     >
       <p className={`font-semibold leading-tight tracking-tight ${compact ? "text-xl" : "text-2xl sm:text-3xl"}`}>
@@ -79,17 +79,16 @@ export function DropZone({ compact = false }: { compact?: boolean }) {
           </>
         )}
       </p>
-      <p className="mx-auto mt-3 max-w-md text-ink-muted">A photo, a screenshot, your own painting. JPG, PNG or WebP up to 10 MB.</p>
+      <p className="mx-auto mt-3 max-w-md text-muted-foreground">A photo, a screenshot, your own painting. JPG, PNG or WebP up to 10 MB.</p>
 
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
         <Button
           onClick={() => input.current?.click()}
           disabled={busy}
-          className="h-10 rounded-full px-5 font-semibold hover:-translate-y-px hover:bg-ink disabled:opacity-60"
         >
           Choose an image
         </Button>
-        <span className="text-sm text-ink-muted">or paste one with ⌘V / Ctrl+V</span>
+        <span className="text-sm text-muted-foreground">or paste one with ⌘V / Ctrl+V</span>
       </div>
 
       <input
@@ -105,10 +104,10 @@ export function DropZone({ compact = false }: { compact?: boolean }) {
         }}
       />
 
-      <p role="alert" className={`mx-auto max-w-md text-sm font-semibold text-rosewood ${error ? "mt-5" : ""}`}>
+      <p role="alert" className={`mx-auto max-w-md text-sm font-semibold text-destructive ${error ? "mt-5" : ""}`}>
         {error}
       </p>
-      <p className="mt-6 text-xs text-ink-muted">Your image stays on your device. Nothing is uploaded.</p>
+      <p className="mt-6 text-xs text-muted-foreground">Your image stays on your device. Nothing is uploaded.</p>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import type { Mode, ModeTokens, Strategy, Theme } from "@/lib/theme";
+import { Badge } from "@/components/ui/badge";
 
 const COPY: Record<Strategy, { name: string; blurb: string }> = {
   faithful: { name: "Faithful", blurb: "As close to the painting as possible, contrast-fixed." },
@@ -21,7 +22,7 @@ export function OptionTiles({ options, selected, mode, onSelect }: Props) {
       <legend className="font-display text-3xl sm:text-4xl">
         Choose a <span className="italic">direction</span>
       </legend>
-      <p className="mt-2 text-ink-muted">Every option passes WCAG AA. Pick the mood; everything below updates.</p>
+      <p className="mt-2 text-muted-foreground">Every option passes WCAG AA. Pick the mood; everything below updates.</p>
 
       <div className="mt-6 grid gap-4 md:grid-cols-3">
         {(Object.keys(COPY) as Strategy[]).map((strategy) => {
@@ -38,17 +39,17 @@ export function OptionTiles({ options, selected, mode, onSelect }: Props) {
                 className="peer sr-only"
               />
               <span
-                className={`flex h-full flex-col rounded-md border bg-paper p-4 transition peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-rosewood ${
-                  isSelected ? "border-ink shadow-[0_0_0_1px_var(--color-ink)]" : "border-line hover:border-ink-muted"
+                className={`flex h-full flex-col rounded-xl border bg-card p-4 shadow-sm transition peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-primary ${
+                  isSelected ? "border-primary ring-1 ring-primary" : "hover:bg-muted/50"
                 }`}
               >
                 <span className="flex items-baseline justify-between">
                   <span className="font-display text-2xl italic">{COPY[strategy].name}</span>
-                  {isSelected && <span className="rounded-full bg-ink px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-paper">Selected</span>}
+                  {isSelected && <Badge>Selected</Badge>}
                 </span>
-                <span className="mt-1 text-sm text-pretty text-ink-muted">{COPY[strategy].blurb}</span>
+                <span className="mt-1 text-sm text-pretty text-muted-foreground">{COPY[strategy].blurb}</span>
 
-                <span aria-hidden className="mt-4 flex h-6 overflow-hidden rounded-sm ring-1 ring-ink/10">
+                <span aria-hidden className="mt-4 flex h-6 overflow-hidden rounded-sm ring-1 ring-foreground/10">
                   {(["primary", "secondary", "accent", "surface", "text"] as const).map((role) => (
                     <span key={role} className="flex-1" style={{ background: tokens[role].hex }} />
                   ))}

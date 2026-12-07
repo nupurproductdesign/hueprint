@@ -41,7 +41,7 @@ export function Hero({ startIndex }: { startIndex: number }) {
         </span>{" "}
         <span className="font-display italic tracking-[-0.01em]">design system</span>
       </h1>
-      <p className="mt-3 font-sans text-base leading-relaxed text-paper/85">
+      <p className="mt-3 font-sans text-base leading-relaxed text-background/85">
         {paintings.length} beautiful paintings to choose from. Pick one, get a UI theme that passes AA.
       </p>
 
@@ -55,7 +55,7 @@ export function Hero({ startIndex }: { startIndex: number }) {
                 className="group flex items-baseline justify-between py-0.5 text-base font-semibold leading-tight tracking-tight"
               >
                 <span className="underline-offset-4 group-hover:underline">{m}</span>
-                <span className="text-xs font-medium tracking-wide text-paper/70">{toRoman(i + 1)}</span>
+                <span className="text-xs font-medium tracking-wide text-background/70">{toRoman(i + 1)}</span>
               </Link>
             </li>
           ))}

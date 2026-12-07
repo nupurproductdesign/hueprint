@@ -108,20 +108,20 @@ export function HeroRedlines({ src, objectPosition, roles }: Props) {
         {placements.map((p, i) => (
           <div
             key={`${src}-${p.name}`}
-            className="animate-label absolute flex items-center gap-2 rounded-sm px-2 text-ink shadow-[0_8px_20px_rgba(0,0,0,0.35)]"
+            className="animate-label absolute flex items-center gap-2 rounded-sm px-2 text-foreground shadow-[0_8px_20px_rgba(0,0,0,0.35)]"
             style={{
               left: p.labelX,
               top: p.labelY,
               width: LABEL_W,
               height: LABEL_H,
-              background: "#f6f1ea",
+              background: "#ffffff",
               borderLeft: `3px solid ${REDLINE}`,
               animationDelay: `${0.65 + i * 0.25}s`,
             }}
           >
-            <span className="h-5 w-5 shrink-0 rounded-sm ring-1 ring-ink/15" style={{ background: p.hex }} />
+            <span className="h-5 w-5 shrink-0 rounded-sm ring-1 ring-foreground/15" style={{ background: p.hex }} />
             <span className="text-xs font-semibold">{p.name}</span>
-            <span className="font-mono text-[11px] uppercase text-ink-muted">{p.hex}</span>
+            <span className="font-mono text-[11px] uppercase text-muted-foreground">{p.hex}</span>
             {p.note && <span className="ml-auto text-[11px] font-semibold">{p.note}</span>}
           </div>
         ))}

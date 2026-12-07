@@ -17,14 +17,14 @@ export function LivePreview({ tokens, mode, onModeChange }: Props) {
           <h2 id="preview-title" className="font-display text-3xl sm:text-4xl">
             See it <span className="italic">live</span>
           </h2>
-          <p className="mt-2 text-ink-muted">Hover and click around: buttons show their hover, pressed and focus colours.</p>
+          <p className="mt-2 text-muted-foreground">Hover and click around: buttons show their hover, pressed and focus colours.</p>
         </div>
         <ModeToggle mode={mode} onChange={onModeChange} />
       </div>
 
       {/* minmax(0,1fr) + min-w-0 let the column be narrower than the 880px
           dashboard inside it, so ScaleToFit can measure the real space. */}
-      <div style={themeVars(tokens)} className="mt-6 grid grid-cols-[minmax(0,1fr)] items-start gap-8 rounded-xl bg-paper-deep p-4 sm:p-6 xl:grid-cols-[minmax(0,1fr)_300px]">
+      <div style={themeVars(tokens)} className="mt-6 grid grid-cols-[minmax(0,1fr)] items-start gap-8 rounded-xl bg-muted p-4 sm:p-6 xl:grid-cols-[minmax(0,1fr)_300px]">
         <div role="img" className="min-w-0" aria-label={`Sample invoicing dashboard in this theme, ${mode} mode: sidebar, search, four stat cards, a revenue chart, a form and an invoice table with paid, pending and overdue badges.`}>
           <div aria-hidden>
             <ScaleToFit width={880}>

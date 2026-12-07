@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "./Logo";
+import { buttonVariants } from "@/components/ui/button";
 
 const NAV = [
   { href: "/#gallery", label: "Gallery" },
@@ -23,8 +24,8 @@ export function SiteHeader() {
     <header
       className={
         overHero
-          ? "on-dark absolute inset-x-0 top-0 z-20 text-paper"
-          : "relative z-20 border-b border-line bg-paper text-ink"
+          ? "on-dark absolute inset-x-0 top-0 z-20 text-background"
+          : "relative z-20 border-b border-border bg-background text-foreground"
       }
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6">
@@ -40,15 +41,8 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        {/* White pill CTA, like the Winter '26 nav. */}
-        <Link
-          href="/#upload"
-          className={
-            overHero
-              ? "rounded-full bg-paper px-4 py-2 text-sm font-semibold text-ink transition-transform hover:-translate-y-px"
-              : "rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper transition-transform hover:-translate-y-px"
-          }
-        >
+        {/* shadcn button styles on a link: white over the dark hero, solid elsewhere. */}
+        <Link href="/#upload" className={buttonVariants({ variant: overHero ? "secondary" : "default" })}>
           Upload yours
         </Link>
       </div>
@@ -58,12 +52,12 @@ export function SiteHeader() {
 
 function StudioBar() {
   return (
-    <header className="relative z-20 border-b border-line bg-paper text-ink">
+    <header className="relative z-20 border-b border-border bg-background text-foreground">
       <div className="mx-auto flex h-12 max-w-7xl items-center gap-6 px-4 sm:px-6">
         <Link href="/" aria-label="Hueprint home">
           <Logo />
         </Link>
-        <Link href="/#gallery" className="text-sm font-medium text-ink-muted underline-offset-4 hover:text-ink hover:underline">
+        <Link href="/#gallery" className="text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
           ← Gallery
         </Link>
       </div>

@@ -61,7 +61,7 @@ export function RoleRow({ role, tokens, swatches, locked, copied, onCopy, onLock
     <li className="grid grid-cols-[3rem_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 py-3 sm:grid-cols-[3rem_minmax(0,1fr)_6.5rem_minmax(0,15rem)_auto]">
       <span
         aria-hidden
-        className="flex h-12 w-12 items-center justify-center rounded-md text-base font-semibold ring-1 ring-ink/10"
+        className="flex h-12 w-12 items-center justify-center rounded-md text-base font-semibold ring-1 ring-foreground/10"
         style={{ background: token.hex, color: sample ? tokens[sample].hex : undefined }}
       >
         {sample ? "Aa" : ""}
@@ -69,7 +69,7 @@ export function RoleRow({ role, tokens, swatches, locked, copied, onCopy, onLock
 
       <span className="min-w-0">
         <span className="block font-mono text-sm font-semibold">{role}</span>
-        <span className="block truncate text-xs text-ink-muted">
+        <span className="block truncate text-xs text-muted-foreground">
           {locked ? "Locked by you" : token.ref ? `→ ${token.ref}${token.adjusted ? " · adjusted for contrast" : ""}` : "Fixed hue, tinted to the painting"}
         </span>
       </span>
@@ -79,13 +79,13 @@ export function RoleRow({ role, tokens, swatches, locked, copied, onCopy, onLock
         size="xs"
         onClick={() => onCopy(token.hex)}
         aria-label={`Copy ${role}, ${token.hex}`}
-        className="col-start-2 w-max justify-start rounded px-1.5 font-mono text-sm font-normal uppercase hover:bg-paper-deep sm:col-start-auto"
+        className="col-start-2 w-max justify-start px-1.5 font-mono text-sm font-normal uppercase sm:col-start-auto"
       >
         {copied ? "Copied" : token.hex}
       </Button>
 
       <span className="col-start-2 sm:col-start-auto">
-        {badge ? <ContrastBadge tokens={tokens} {...badge} /> : <span className="text-xs text-ink-muted">Disabled: exempt from contrast rules</span>}
+        {badge ? <ContrastBadge tokens={tokens} {...badge} /> : <span className="text-xs text-muted-foreground">Disabled: exempt from contrast rules</span>}
       </span>
 
       <span className="col-start-3 row-span-1 row-start-1 flex items-center gap-1 sm:col-start-auto sm:row-start-auto">
@@ -95,7 +95,7 @@ export function RoleRow({ role, tokens, swatches, locked, copied, onCopy, onLock
               pressed={locked}
               onPressedChange={(pressed) => onLock(role, pressed ? token.hex : null)}
               aria-label={locked ? `Unlock ${role}` : `Lock ${role}`}
-              className="text-ink-muted hover:bg-paper-deep hover:text-ink aria-pressed:bg-ink aria-pressed:text-paper"
+              className="text-muted-foreground hover:bg-muted hover:text-foreground aria-pressed:bg-primary aria-pressed:text-primary-foreground"
             >
               {locked ? <Lock /> : <LockOpen />}
             </Toggle>
@@ -115,10 +115,10 @@ function ContrastBadge({ tokens, fg, bg, target }: { tokens: ModeTokens; fg: Rol
   const level = target === 3 && passes && ratio < 4.5 ? "AA (UI)" : wcagLevel(ratio);
   return (
     <span className="inline-flex flex-wrap items-center gap-x-1.5 text-xs">
-      <Badge variant={passes ? "secondary" : "destructive"} className={`rounded-sm px-1.5 font-semibold ${passes ? "" : "text-paper"}`}>
+      <Badge variant={passes ? "secondary" : "destructive"}>
         {passes ? "✓" : "✕"} {ratio.toFixed(1)}:1 {level}
       </Badge>
-      <span className="text-ink-muted">
+      <span className="text-muted-foreground">
         {fg} on {bg}
       </span>
     </span>
@@ -139,7 +139,7 @@ function SwapMenu({ role, current, swatches, onPick }: { role: Role; current: st
               variant="ghost"
               size="icon"
               aria-label={`Swap ${role} for another colour from the painting`}
-              className="text-ink-muted hover:bg-paper-deep hover:text-ink data-[state=open]:bg-paper-deep data-[state=open]:text-ink"
+              className="text-muted-foreground hover:bg-muted hover:text-foreground data-[state=open]:bg-muted data-[state=open]:text-foreground"
             >
               <ArrowLeftRight />
             </Button>
@@ -147,8 +147,8 @@ function SwapMenu({ role, current, swatches, onPick }: { role: Role; current: st
         </TooltipTrigger>
         <TooltipContent>Swap colour</TooltipContent>
       </Tooltip>
-      <PopoverContent align="end" className="w-60 border-line bg-paper p-3 shadow-xl">
-        <p className="text-xs font-semibold">Swap {role} for…</p>
+      <PopoverContent align="end" className="w-60 p-3">
+        <p className="text-sm font-medium">Swap {role} for…</p>
         <div className="mt-2 grid grid-cols-4 gap-2">
           {swatches.map((s, i) => (
             <button
@@ -160,12 +160,12 @@ function SwapMenu({ role, current, swatches, onPick }: { role: Role; current: st
                 onPick(s.hex);
                 setOpen(false);
               }}
-              className="h-11 rounded-md ring-1 ring-ink/10 transition-transform hover:scale-105 aria-[current]:ring-2 aria-[current]:ring-ink"
+              className="h-11 rounded-md ring-1 ring-foreground/10 transition-transform hover:scale-105 aria-[current]:ring-2 aria-[current]:ring-foreground"
               style={{ background: s.hex }}
             />
           ))}
         </div>
-        <p className="mt-2 text-xs leading-snug text-ink-muted">Swapping locks the role; contrast is re-checked for everything else.</p>
+        <p className="mt-2 text-xs leading-snug text-muted-foreground">Swapping locks the role; contrast is re-checked for everything else.</p>
       </PopoverContent>
     </Popover>
   );
